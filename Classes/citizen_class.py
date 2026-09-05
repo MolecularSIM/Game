@@ -5,4 +5,5 @@ class Citizen:
         self.position = position  # Default position
     def get_info(self):
         return f"Name: {self.name}, Age: {self.age}, Position: {self.position}"
-    
+
+
