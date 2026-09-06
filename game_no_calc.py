@@ -1,0 +1,33 @@
+import pygame
+import grid as gr
+
+# pygame setup
+pygame.init()
+
+screen_size = (800, 600) # To edit window size and grid size
+
+screen = pygame.display.set_mode(screen_size)
+
+clock = pygame.time.Clock()
+
+grid = gr.Grid(screen_size[0], screen_size[1], 10, 10) # Test grid
+grid.grid[0][0].colour = (255, 0, 0)  # Test colour
+
+running = True
+
+while running:
+    # poll for events
+    # pygame.QUIT event means the user clicked X to close your window
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+
+    # draw the grid
+    for row in grid.grid:
+        for cell in row:
+            pygame.draw.rect(screen, cell.colour, cell.rect)  # black grid lines
+
+    # flip() the display to put your work on screen
+    pygame.display.flip()
+
+    clock.tick(60)  # limits FPS to 60

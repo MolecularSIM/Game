@@ -1,18 +1,34 @@
 import pygame
 
-def Grid(width, height, rows, cols):
-    grid = []
-    cell_width = width // cols
-    cell_height = height // rows
-    for row in range(rows):
-        grid_row = []
-        for col in range(cols):
-            rect = pygame.Rect(col * cell_width, row * cell_height, cell_width, cell_height)
-            grid_row.append(0)
-        grid.append(grid_row)
-    return grid
+class Grid:
+    def __init__(self, width, height, rows, cols):
+        self.width = width
+        self.height = height
+        self.rows = rows
+        self.cols = cols
+        self.cell_width = width // cols
+        self.cell_height = height // rows
+        self.grid = [[Cell(row, col, self.cell_width, self.cell_height) for col in range(cols)] for row in range(rows)]
 
-grid = Grid(1280, 720, 4, 4)
-print(grid)
+class Cell:
+    def __init__(self, row, col, width, height, colour=(0,0,0)):
+        self.row = row
+        self.col = col
+        self.width = width
+        self.height = height
+        self.colour = colour
+        self.rect = pygame.Rect(col * width, row * height, width, height)
+
+# Note for Josh
+# Defined simple grid and cell classes, which can easily draw rect objects to the screen in game_no_calc
+# (kept game.py as is for now, but happy to remove it at this point if you want)
+
+
+
+
+
+
+
+
 
 
