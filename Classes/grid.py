@@ -11,13 +11,18 @@ class Grid:
         self.grid = [[Cell(row, col, self.cell_width, self.cell_height) for col in range(cols)] for row in range(rows)]
 
 class Cell:
-    def __init__(self, row, col, width, height, colour=(0,0,0)):
+
+    # type argument could be used to classify a citizen, food etc. 
+    # "empty" is default
+
+    def __init__(self, row, col, width, height, colour=(0,0,0), type="Empty"):
         self.row = row
         self.col = col
         self.width = width
         self.height = height
         self.colour = colour
         self.rect = pygame.Rect(col * width, row * height, width, height)
+        self.type = type
 
 # Note for Josh
 # Defined simple grid and cell classes, which can easily draw rect objects to the screen in game_no_calc

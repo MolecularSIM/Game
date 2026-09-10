@@ -1,5 +1,5 @@
 import pygame
-import Classes.citizen_class as cit
+import Classes.citizen as cit
 from pygame_gridcalculator import GridCalculator
 
 cit1 = cit.Citizen(age=1, position=(2, 2))
