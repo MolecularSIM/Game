@@ -13,17 +13,18 @@ screen = pygame.display.set_mode(screen_size)
 clock = pygame.time.Clock()
 
 # Below is an example grid with 3 citizens. I've tested the num_neighbours function on this, and it works
+# This displays the number of neighbours and a list of their positions on the grid
 """
 grid = gr.Grid(screen_size[0], screen_size[1], 10, 10) # Test grid
-grid.grid[2][2].colour = (255, 0, 0)  # Test colour
-grid.grid[3][3].colour = (255, 0, 0)  # Test colour
-grid.grid[2][2].type = "Citizen"
-grid.grid[3][3].type = "Citizen"
-grid.grid[1][1].type = "Citizen"
-grid.grid[1][1].colour = (255, 0, 0)
+cits = []
+for i in range(0,4):
+    citizen = cit.Citizen(grid.grid, grid.grid[i][i].row, grid.grid[i][i].col, grid.grid[i][i].width, grid.grid[i][i].height)
+    grid.grid[i][i] = citizen
+    cits.append(citizen)
 
-print(logic.num_neighbours(grid, grid.grid[2][2]))
+print(grid.grid[2][2].num_neighbours(grid.grid, cits[2].row, cits[2].col))
 """
+
 
 running = True
 

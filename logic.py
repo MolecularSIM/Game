@@ -19,21 +19,6 @@ Conway's rules
 
 """
 
+# This space I've left for us to write the rule logic in. I've put 'num_neighbours' in the citizen class
 
-def num_neighbours(grid, citizen, range=1):
-
-    # Input is a citizen object, should return a list of any neighbouring citizens (range to be added later)
-
-    x_range = [citizen.row-range, citizen.row, citizen.row+range]
-    y_range = [citizen.col-range, citizen.col, citizen.col+range]
-    neighbours = []
-    num_neighbours = 0
-
-    for x in x_range:
-        for y in y_range:
-            neighbour = grid.grid[x][y]
-            if neighbour.type == "Citizen" and neighbour != citizen:
-                neighbours.append(neighbour)
-                num_neighbours += 1
-    return num_neighbours, neighbours
 
