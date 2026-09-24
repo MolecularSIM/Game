@@ -3,30 +3,28 @@ import Classes.grid as gr
 import Classes.citizen as cit
 import logic
 
-# pygame setup
+# pygame and screen setup
+
 pygame.init()
 
-screen_size = (800, 600) # To edit window size and grid size
+pygame.mouse.set_cursor(pygame.cursors.arrow)
+
+actual_size = (1000, 800) # Grid size in pixels
+grid_size = (20, 20) # Grid cols and rows
+
+screen_size = actual_size # FOR NOW, need to work in more display area for buttons etc
 
 screen = pygame.display.set_mode(screen_size)
+grid = gr.Grid(actual_size[0], actual_size[1], grid_size[0], grid_size[1])
+cits = []
 
 clock = pygame.time.Clock()
 
-# Below is an example grid with 3 citizens. I've tested the num_neighbours function on this, and it works
-# This displays the number of neighbours and a list of their positions on the grid
-"""
-grid = gr.Grid(screen_size[0], screen_size[1], 10, 10) # Test grid
-cits = []
-for i in range(0,4):
-    citizen = cit.Citizen(grid.grid, grid.grid[i][i].row, grid.grid[i][i].col, grid.grid[i][i].width, grid.grid[i][i].height)
-    grid.grid[i][i] = citizen
-    cits.append(citizen)
 
-print(grid.grid[2][2].num_neighbours(grid.grid, cits[2].row, cits[2].col))
-"""
-
+# Run game
 
 running = True
+game_start = False
 
 while running:
     # poll for events
@@ -38,12 +36,25 @@ while running:
     # draw the grid
     for row in grid.grid:
         for cell in row:
-            pygame.draw.rect(screen, cell.colour, cell.rect)  # black grid lines
+            pygame.draw.rect(screen, cell.colour, cell.rect) 
+
+
+    if game_start == False:
+        if pygame.mouse.get_pressed(3)[0]: # At start of game, allow player to select citizens
+            clock.tick(5)
+            x_clicked, y_clicked = pygame.mouse.get_pos()
+            grid_x_clicked = int(x_clicked/grid.cell_width)
+            grid_y_clicked = int(y_clicked/grid.cell_height)
+            clicked_cell = grid.grid[grid_x_clicked][grid_y_clicked]
+            grid.grid[grid_x_clicked][grid_y_clicked] = cit.set_citizen(clicked_cell)
+
+        
+    clock.tick(60)       
 
     # flip() the display to put your work on screen
     pygame.display.flip()
 
-    clock.tick(60)  # limits FPS to 60
+
 
 
 

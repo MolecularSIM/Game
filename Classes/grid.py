@@ -8,7 +8,7 @@ class Grid:
         self.cols = cols
         self.cell_width = width // cols
         self.cell_height = height // rows
-        self.grid = [[Cell(self, row, col, self.cell_width, self.cell_height) for col in range(cols)] for row in range(rows)]
+        self.grid = [[Cell(self, row, col, self.cell_width, self.cell_height) for row in range(rows)] for col in range(cols)]
 
 class Cell:
 
@@ -29,7 +29,11 @@ class Cell:
 # Defined simple grid and cell classes, which can easily draw rect objects to the screen in game_no_calc
 # (kept game.py as is for now, but happy to remove it at this point if you want)
 
+def get_cell_from_pos(x, y, x_pixels, y_pixels, cols, rows):
 
+    # From real display coords, calculate the row and column of the corresponding grid cell
+
+    cell_le
 
 
 

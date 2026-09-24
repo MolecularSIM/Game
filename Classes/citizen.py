@@ -29,6 +29,9 @@ class Citizen(gr.Cell):
                     num_neighbours += 1
         return [num_neighbours, neighbours_pos]
     
+def set_citizen(cell):
+    citizen = Citizen(cell.grid, cell.row, cell.col, cell.width, cell.height)
+    return citizen
 
     
 
