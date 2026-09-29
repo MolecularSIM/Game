@@ -25,6 +25,29 @@ class Cell:
         self.type = type
         self.grid = grid
 
+    def num_neighbours(self, grid, row, col, depth=1):
+            
+            # Input is range (1 by default), returns [number of neighbouring citizens, list of neighbouring citizen objects]
+            
+            x_range = []
+            for item in range(row-depth, row+depth+1):
+                if item < grid.rows and item >= 0:
+                    x_range.append(item)
+                    
+            y_range = []
+            for item in range(col-depth, col+depth+1):
+                if item < grid.cols and item >= 0:
+                    y_range.append(item)
+            neighbours_pos = []
+            num_neighbours = 0
+            
+            for x in x_range:
+                for y in y_range:
+                    neighbour = grid.grid[x][y]
+                    if neighbour.type == "Citizen" and neighbour != self:
+                        neighbours_pos.append([neighbour.row, neighbour.col])
+                        num_neighbours += 1
+            return [num_neighbours, neighbours_pos]
 # Note for Josh
 # Defined simple grid and cell classes, which can easily draw rect objects to the screen in game_no_calc
 # (kept game.py as is for now, but happy to remove it at this point if you want)

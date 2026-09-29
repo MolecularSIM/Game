@@ -32,13 +32,11 @@ while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
-
-    # draw the grid
-    for row in grid.grid:
-        for cell in row:
-            pygame.draw.rect(screen, cell.colour, cell.rect) 
-
-
+            
+    if pygame.time.get_ticks() in range(15000, 18000):
+                print("Game Start!")
+                game_start = True
+    
     if game_start == False:
         if pygame.mouse.get_pressed(3)[0]: # At start of game, allow player to select citizens
             clock.tick(5)
@@ -47,9 +45,18 @@ while running:
             grid_y_clicked = int(y_clicked/grid.cell_height)
             clicked_cell = grid.grid[grid_x_clicked][grid_y_clicked]
             grid.grid[grid_x_clicked][grid_y_clicked] = cit.set_citizen(clicked_cell)
+            cits.append(grid.grid[grid_x_clicked][grid_y_clicked])
 
-        
-    clock.tick(60)       
+    if game_start == True:
+            grid, cits = logic.does_it_spawn(grid, cits)
+            grid, cits = logic.does_it_die(grid, cits)
+    
+    clock.tick(10)      
+    # draw the grid
+    for row in grid.grid:
+        for cell in row:
+            pygame.draw.rect(screen, cell.colour, cell.rect) 
+
 
     # flip() the display to put your work on screen
     pygame.display.flip()
