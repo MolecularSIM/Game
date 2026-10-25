@@ -52,12 +52,21 @@ class Cell:
 # Defined simple grid and cell classes, which can easily draw rect objects to the screen in game_no_calc
 # (kept game.py as is for now, but happy to remove it at this point if you want)
 
-def get_cell_from_pos(x, y, x_pixels, y_pixels, cols, rows):
 
-    # From real display coords, calculate the row and column of the corresponding grid cell
+def draw_grid(citizens=None):
 
-    cell_le
+    actual_size = (1000, 800) # Grid size in pixels
+    grid_size = (20, 20) # Grid cols and rows
 
+    screen_size = actual_size # FOR NOW, need to work in more display area for buttons etc
+
+    grid = Grid(actual_size[0], actual_size[1], grid_size[0], grid_size[1])
+
+    if citizens != None:
+        for cit in citizens:
+            grid.grid[cit.row][cit.col] = cit
+
+    return grid
 
 
 

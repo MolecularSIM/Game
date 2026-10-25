@@ -40,7 +40,7 @@ def does_it_die(gr, citizens):
 
 
 def does_it_spawn(gr, citizens):
-    birth_positions = []
+    new_cits = []
 
     # Check the current grid without changing it.
     for row in range(gr.rows):
@@ -53,7 +53,7 @@ def does_it_spawn(gr, citizens):
                 )[0]
 
                 if neighbour_count == 3:
-                    birth_positions.append((row, col))
+                    new_cits.append(citizen.set_citizen(cell))
 
     # Apply births only after all neighbour counts have been checked.
     # for row, col in birth_positions:
@@ -62,7 +62,7 @@ def does_it_spawn(gr, citizens):
     #     citizens.append(new_citizen)
     #     print(f"Spawning citizen at row: {row}, col: {col}")
 
-    return birth_positions  # Return the positions where citizens should spawn
+    return new_cits  # Return the new citizens
 
 """
 gr = grid.Grid(500, 500, 10, 10)

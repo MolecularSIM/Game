@@ -15,7 +15,9 @@ grid_size = (20, 20) # Grid cols and rows
 screen_size = actual_size # FOR NOW, need to work in more display area for buttons etc
 
 screen = pygame.display.set_mode(screen_size)
-grid = gr.Grid(actual_size[0], actual_size[1], grid_size[0], grid_size[1])
+
+grid = gr.draw_grid()
+
 cits = []
 
 clock = pygame.time.Clock()
@@ -48,12 +50,16 @@ while running:
             cits.append(grid.grid[grid_x_clicked][grid_y_clicked])
 
     if game_start == True:
+
             clock.tick(1) # Slow down the game to 1 tick per second, so we can see the changes
-            #grid, cits = logic.does_it_die(grid, cits)
-            grid, cits = logic.does_it_spawn(grid, cits)
-            
-    
-    clock.tick(10)      
+
+            survived_cits = logic.does_it_die(grid, cits)
+            new_cits = logic.does_it_spawn(grid, cits)
+            cits = survived_cits + new_cits
+
+            grid = gr.draw_grid(cits)
+
+      
     # draw the grid
     for row in grid.grid:
         for cell in row:
