@@ -1,4 +1,3 @@
-
 # Here lies the logic for the game. This should contain functions to check the status of citizens on the grid according to the ruleset
 # Josh - We can add to this ruleset as we go, but I've put starting points in here
 
@@ -28,30 +27,42 @@ def does_it_die(gr, citizens):
 
     "Takes grid and array of citizens as argument, returns updated grid with dead citizens"
 
+    survived_citizens = citizens
+
     for cit in citizens:
         neighbours = grid.Cell.num_neighbours(cit, gr, cit.row, cit.col)
         
         if(neighbours[0] <= 1 or neighbours[0] >= 4):
-            gr.grid[cit.row][cit.col] = citizen.kill_citizen(cit)
-            citizens.remove(cit)
-    return [gr, citizens]
+            survived_citizens.remove(cit)
+    
+    return survived_citizens
             
 
 
 def does_it_spawn(gr, citizens):
-    
-    "Takes grid object, and decides whether a citizen spawns in any unoccupied spaces with at least one neighbour, also takes citizen array as arg to keep track"
-    for row in range(0, gr.rows):
-        for col in range(0, gr.cols):
-            cell = gr.grid[row][col]
-            if cell.type != "Citizen":
-                cell_neighbours = grid.Cell.num_neighbours(cell, gr, row, col)[0]
+    birth_positions = []
 
-                if cell_neighbours == 3:
-                    gr.grid[row][col] = citizen.set_citizen(gr.grid[row][col])
-                    citizens.append(gr.grid[row][col])
-                    
-    return [gr, citizens]
+    # Check the current grid without changing it.
+    for row in range(gr.rows):
+        for col in range(gr.cols):
+            cell = gr.grid[row][col]
+
+            if cell.type != "Citizen":
+                neighbour_count = grid.Cell.num_neighbours(
+                    cell, gr, row, col
+                )[0]
+
+                if neighbour_count == 3:
+                    birth_positions.append((row, col))
+
+    # Apply births only after all neighbour counts have been checked.
+    # for row, col in birth_positions:
+    #     new_citizen = citizen.set_citizen(gr.grid[row][col])
+    #     gr.grid[row][col] = new_citizen
+    #     citizens.append(new_citizen)
+    #     print(f"Spawning citizen at row: {row}, col: {col}")
+
+    return birth_positions  # Return the positions where citizens should spawn
 
 """
 gr = grid.Grid(500, 500, 10, 10)

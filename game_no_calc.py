@@ -48,8 +48,10 @@ while running:
             cits.append(grid.grid[grid_x_clicked][grid_y_clicked])
 
     if game_start == True:
+            clock.tick(1) # Slow down the game to 1 tick per second, so we can see the changes
+            #grid, cits = logic.does_it_die(grid, cits)
             grid, cits = logic.does_it_spawn(grid, cits)
-            grid, cits = logic.does_it_die(grid, cits)
+            
     
     clock.tick(10)      
     # draw the grid
