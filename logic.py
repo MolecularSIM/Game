@@ -25,11 +25,12 @@ Conway's rules
 
 def does_it_die(gr, citizens):
 
-    "Takes grid and array of citizens as argument, returns updated grid with dead citizens"
+    "Takes grid and array of citizens as argument, returns only survived citizens based on this"
 
-    survived_citizens = citizens
-
+    survived_citizens = citizens.copy()
+    
     for cit in citizens:
+
         neighbours = grid.Cell.num_neighbours(cit, gr, cit.row, cit.col)
         
         if(neighbours[0] <= 1 or neighbours[0] >= 4):
@@ -39,7 +40,7 @@ def does_it_die(gr, citizens):
             
 
 
-def does_it_spawn(gr, citizens):
+def does_it_spawn(gr):
     new_cits = []
 
     # Check the current grid without changing it.
@@ -47,7 +48,7 @@ def does_it_spawn(gr, citizens):
         for col in range(gr.cols):
             cell = gr.grid[row][col]
 
-            if cell.type != "Citizen":
+            if cell.type != 'Citizen':
                 neighbour_count = grid.Cell.num_neighbours(
                     cell, gr, row, col
                 )[0]

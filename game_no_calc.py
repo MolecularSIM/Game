@@ -38,7 +38,7 @@ while running:
     if pygame.time.get_ticks() in range(15000, 18000):
                 print("Game Start!")
                 game_start = True
-    
+
     if game_start == False:
         if pygame.mouse.get_pressed(3)[0]: # At start of game, allow player to select citizens
             clock.tick(5)
@@ -46,20 +46,21 @@ while running:
             grid_x_clicked = int(x_clicked/grid.cell_width)
             grid_y_clicked = int(y_clicked/grid.cell_height)
             clicked_cell = grid.grid[grid_x_clicked][grid_y_clicked]
-            grid.grid[grid_x_clicked][grid_y_clicked] = cit.set_citizen(clicked_cell)
-            cits.append(grid.grid[grid_x_clicked][grid_y_clicked])
+            if(clicked_cell.type != 'Citizen'): # Prevents duplicates!
+                grid.grid[grid_x_clicked][grid_y_clicked] = cit.set_citizen(clicked_cell)
+                cits.append(grid.grid[grid_x_clicked][grid_y_clicked])
 
     if game_start == True:
-
+            
             clock.tick(1) # Slow down the game to 1 tick per second, so we can see the changes
-
             survived_cits = logic.does_it_die(grid, cits)
-            new_cits = logic.does_it_spawn(grid, cits)
+            new_cits = logic.does_it_spawn(grid) # Tried and tested independently of survived_cits, works
             cits = survived_cits + new_cits
-
+            for item in cits:
+                 print(item.row, item.col)
             grid = gr.draw_grid(cits)
 
-      
+    
     # draw the grid
     for row in grid.grid:
         for cell in row:
