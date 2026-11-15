@@ -8,7 +8,7 @@ class Grid:
         self.cols = cols
         self.cell_width = width // cols
         self.cell_height = height // rows
-        self.grid = [[Cell(self, row, col, self.cell_width, self.cell_height) for row in range(rows)] for col in range(cols)]
+        self.grid = [[Cell(self, row, col, self.cell_width, self.cell_height) for col in range(cols)] for row in range(rows)]
 
 class Cell:
 
@@ -29,21 +29,21 @@ class Cell:
             
             # Input is range (1 by default), returns [number of neighbouring citizens, list of neighbouring citizen objects]
             
-            x_range = []
+            row_range = []
             for item in range(row-depth, row+depth+1):
                 if item < grid.rows and item >= 0:
-                    x_range.append(item)
+                    row_range.append(item)
                     
-            y_range = []
+            col_range = []
             for item in range(col-depth, col+depth+1):
                 if item < grid.cols and item >= 0:
-                    y_range.append(item)
+                    col_range.append(item)
             neighbours_pos = []
             num_neighbours = 0
             
-            for x in x_range:
-                for y in y_range:
-                    neighbour = grid.grid[x][y]
+            for row in row_range:
+                for col in col_range:
+                    neighbour = grid.grid[row][col]
                     if neighbour.type == "Citizen" and neighbour != self:
                         neighbours_pos.append([neighbour.row, neighbour.col])
                         num_neighbours += 1
@@ -53,10 +53,7 @@ class Cell:
 # (kept game.py as is for now, but happy to remove it at this point if you want)
 
 
-def draw_grid(citizens=None):
-
-    actual_size = (1000, 800) # Grid size in pixels
-    grid_size = (20, 20) # Grid cols and rows
+def draw_grid(actual_size, grid_size, citizens=None):
 
     screen_size = actual_size # FOR NOW, need to work in more display area for buttons etc
 

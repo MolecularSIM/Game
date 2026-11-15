@@ -65,12 +65,7 @@ def does_it_spawn(gr):
 
     return new_cits  # Return the new citizens
 
-"""
-gr = grid.Grid(500, 500, 10, 10)
-gr.grid[9][9] = citizen.set_citizen(gr.grid[9][9])
-print(gr.grid[9][9].type)
-does_it_spawn(gr)
-"""
+
 
 
 
