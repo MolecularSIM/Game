@@ -27,5 +27,7 @@ Here is an example of the game, with these rules:
 https://github.com/user-attachments/assets/e6b074f6-bf36-4a3c-a60f-5d1626f8c12d
 
 # ToDo:
-[] Add GUI for starting the game
-[] Fix logic to match the cross setup on game of life - **Done - more testing to be sure**
+[] Improve GUI and player capability - allow pause/play function, smoother program termination, clear screen etc.
+[X] Fix logic to match the cross setup on game of life - **Done - more testing to be sure**
+[] Add food class, new rules for citizens based on food
+[] Decide on direction for additions - Aim for random generation? Or entirely user-controlled?
