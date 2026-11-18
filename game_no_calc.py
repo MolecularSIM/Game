@@ -25,10 +25,13 @@ cits = []
 clock = pygame.time.Clock()
 
 GAME_START = pygame.event.custom_type()
+GAME_PAUSE = pygame.event.custom_type()
 
 def start_game():
      pygame.event.post(pygame.event.Event(GAME_START))
-    
+def pause_game():
+     pygame.event.post(pygame.event.Event(GAME_PAUSE))
+
 # Start button from pygame widgets
 
 start_button = Button(
@@ -84,7 +87,9 @@ while running:
         if event.type == pygame.QUIT:
             running = False
         if event.type == GAME_START:
-             game_started = True
+            game_started = True
+        if event.type == GAME_PAUSE:
+            game_started = not(game_started)
 
     if game_started == True:
             
@@ -93,7 +98,34 @@ while running:
             new_cits = logic.does_it_spawn(grid) # Tried and tested independently of survived_cits, works
             cits = survived_cits + new_cits
             grid = gr.draw_grid(actual_size, grid_size, cits)
-    
+
+            # Logic for game over
+
+            if not len(cits):
+                 print("Game over, society has collapsed!")
+                 game_started = False
+
+            # Logic for pause/restart game
+
+            pause_button = Button(
+            # Mandatory Parameters
+            screen,  # Surface to place button on
+            (actual_size[0]/2)+150,  # X-coordinate of top left corner
+            actual_size[1],  # Y-coordinate of top left corner
+            100,  # Width
+            50,  # Height
+
+            # Optional Parameters
+            text='Pause/Unpause',  # Text to display
+            fontSize=10,  # Size of font
+            margin=5,  # Minimum distance between text/image and edge of button
+            inactiveColour=(255, 234, 0),  # Colour of button when not being interacted with
+            hoverColour=(255, 191, 0),  # Colour of button when being hovered over
+            pressedColour=(255, 234, 0),  # Colour of button when being clicked
+            radius=20,  # Radius of border corners (leave empty for not curved)
+            onClick=lambda: pause_game()  # Function to call when clicked on
+            )
+            
     # draw the grid
     
     for row in grid.grid:
