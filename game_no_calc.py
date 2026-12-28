@@ -26,11 +26,14 @@ clock = pygame.time.Clock()
 
 GAME_START = pygame.event.custom_type()
 GAME_PAUSE = pygame.event.custom_type()
+UPDATE_GRID = pygame.event.custom_type()
 
 def start_game():
      pygame.event.post(pygame.event.Event(GAME_START))
 def pause_game():
      pygame.event.post(pygame.event.Event(GAME_PAUSE))
+def quit_game():
+     pygame.event.post(pygame.event.Event(pygame.QUIT))
 
 # Start button from pygame widgets
 
@@ -71,43 +74,12 @@ inactiveColour=(255, 0, 0),  # Colour of button when not being interacted with
 hoverColour=(255, 100, 0),  # Colour of button when being hovered over
 pressedColour=(255, 0, 0),  # Colour of button when being clicked
 radius=0,  # Radius of border corners (leave empty for not curved)
-onClick=lambda: pygame.event.post(pygame.event.Event(pygame.QUIT))  # Function to call when clicked on
+onClick=lambda: quit_game()  # Function to call when clicked on
 )
 
-# Run game
+# Pause Button
 
-running = True
-game_started = False
-
-while running:
-    # poll for events
-    # pygame.QUIT event means the user clicked X to close your window
-
-    for event in pygame.event.get():
-        if event.type == pygame.QUIT:
-            running = False
-        if event.type == GAME_START:
-            game_started = True
-        if event.type == GAME_PAUSE:
-            game_started = not(game_started)
-
-    if game_started == True:
-            
-            clock.tick(1) # Slow down the game to 1 tick per second, so we can see the changes
-            survived_cits = logic.does_it_die(grid, cits)
-            new_cits = logic.does_it_spawn(grid) # Tried and tested independently of survived_cits, works
-            cits = survived_cits + new_cits
-            grid = gr.draw_grid(actual_size, grid_size, cits)
-
-            # Logic for game over
-
-            if not len(cits):
-                 print("Game over, society has collapsed!")
-                 game_started = False
-
-            # Logic for pause/restart game
-
-            pause_button = Button(
+pause_button = Button(
             # Mandatory Parameters
             screen,  # Surface to place button on
             (actual_size[0]/2)+150,  # X-coordinate of top left corner
@@ -116,7 +88,7 @@ while running:
             50,  # Height
 
             # Optional Parameters
-            text='Pause/Unpause',  # Text to display
+            text='Pause',  # Text to display
             fontSize=10,  # Size of font
             margin=5,  # Minimum distance between text/image and edge of button
             inactiveColour=(255, 234, 0),  # Colour of button when not being interacted with
@@ -125,7 +97,50 @@ while running:
             radius=20,  # Radius of border corners (leave empty for not curved)
             onClick=lambda: pause_game()  # Function to call when clicked on
             )
-            
+
+
+# Run game
+
+running = True
+game_started = False
+is_update_frame = False
+
+while running:
+    # poll for events
+    # pygame.QUIT event means the user clicked X to close your window
+
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+            pygame.time.set_timer(UPDATE_GRID, 0)
+        if event.type == GAME_START:
+            game_started = True
+            pygame.time.set_timer(UPDATE_GRID, 1000)
+        if event.type == GAME_PAUSE:
+            if game_started == False:
+                game_started = True
+                pygame.time.set_timer(UPDATE_GRID, 1000)
+            else:
+                game_started = False
+                pygame.time.set_timer(UPDATE_GRID, 0)
+        if event.type == UPDATE_GRID:
+            is_update_frame = True
+
+    if game_started == True:
+
+        # is_update_frame ensures that the grid is only updated once every second, but keeps the tick rate fast for button clicks etc
+        if is_update_frame:
+            survived_cits = logic.does_it_die(grid, cits)
+            new_cits = logic.does_it_spawn(grid) # Tried and tested independently of survived_cits, works
+            cits = survived_cits + new_cits
+            grid = gr.draw_grid(actual_size, grid_size, cits)
+            is_update_frame = False
+            # Logic for game over
+
+            if not len(cits):
+                    print("Game over, society has collapsed!")
+                    game_started = False
+
     # draw the grid
     
     for row in grid.grid:
@@ -142,10 +157,18 @@ while running:
                     col_clicked = int(x_clicked/grid.cell_width)
                     row_clicked = int(y_clicked/grid.cell_height)
                     clicked_cell = grid.grid[row_clicked][col_clicked]
+                    clicked = False
                     if(clicked_cell.type != 'Citizen'): # Prevents duplicates!
                         grid.grid[row_clicked][col_clicked] = cit.set_citizen(clicked_cell)
                         cits.append(grid.grid[row_clicked][col_clicked])
-    
+                        clicked = True
+                    # Below to delete citizens, but it makes the game require a double click for some reason
+                    """
+                    if(clicked == False and clicked_cell.type == 'Citizen'):
+                        grid.grid[row_clicked][col_clicked] = cit.kill_citizen(clicked_cell)
+                        cits.remove(clicked_cell)
+                    """
+                        
     # update widgets and flip display
     
     pygame_widgets.update(pygame.event.get())  # Call once every loop to allow widgets to render and listen
