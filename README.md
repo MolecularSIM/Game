@@ -28,7 +28,7 @@ https://github.com/user-attachments/assets/e6b074f6-bf36-4a3c-a60f-5d1626f8c12d
 
 # ToDo:
 
-[] Improve GUI and player capability - allow pause/play function, smoother program termination, clear screen etc.
+[In Progress - Need "Clear Screen" button] Improve GUI and player capability - allow pause/play function, smoother program termination, clear screen etc.
 
 [X] Fix logic to match the cross setup on game of life - **Done - more testing to be sure**
 
