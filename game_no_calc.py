@@ -42,39 +42,39 @@ def clear_grid():
 # Buttons
 
 start_button = Button(
-screen,
-(actual_size[0]/2)-150,  # X-coordinate of top left corner
-actual_size[1],  # Y-coordinate of top left corner
-300,  # Width
-150,  # Height
+            screen,
+            (actual_size[0]/2)-150,  # X-coordinate of top left corner
+            actual_size[1],  # Y-coordinate of top left corner
+            300,  # Width
+            150,  # Height
 
-# Optional Parameters
-text='Start game', 
-fontSize=50,
-margin=20,  # Minimum distance between text/image and edge of button
-inactiveColour=(255, 234, 0),
-hoverColour=(255, 191, 0),
-pressedColour=(255, 234, 0),
-radius=20,  # Radius of border corners (leave empty for not curved)
-onClick=lambda: start_game()
+            # Optional Parameters
+            text='Start game', 
+            fontSize=50,
+            margin=20,  # Minimum distance between text/image and edge of button
+            inactiveColour=(0, 255, 0),
+            hoverColour=(100, 255, 100),
+            pressedColour=(0, 255, 0),
+            radius=20,  # Radius of border corners (leave empty for not curved)
+            onClick=lambda: start_game()
 )
 
 exit_button = Button(
-screen,
-screen_size[0]-50,  # X-coordinate of top left corner
-screen_size[1]-50,  # Y-coordinate of top left corner
-40,  # Width
-40,  # Height
+            screen,
+            screen_size[0]-50,  # X-coordinate of top left corner
+            screen_size[1]-50,  # Y-coordinate of top left corner
+            40,  # Width
+            40,  # Height
 
-# Optional Parameters
-text='X', 
-fontSize=15,
-margin=5,  # Minimum distance between text/image and edge of button
-inactiveColour=(255, 0, 0), 
-hoverColour=(255, 100, 0),
-pressedColour=(255, 0, 0),
-radius=0,  # Radius of border corners (leave empty for not curved)
-onClick=lambda: quit_game()
+            # Optional Parameters
+            text='X', 
+            fontSize=15,
+            margin=5,  # Minimum distance between text/image and edge of button
+            inactiveColour=(255, 0, 0), 
+            hoverColour=(255, 100, 0),
+            pressedColour=(255, 0, 0),
+            radius=0,  # Radius of border corners (leave empty for not curved)
+            onClick=lambda: quit_game()
 )
 
 pause_button = Button(
@@ -86,14 +86,14 @@ pause_button = Button(
 
             # Optional Parameters
             text='Pause',
-            fontSize=10,
+            fontSize=20,
             margin=5,  # Minimum distance between text/image and edge of button
             inactiveColour=(255, 234, 0),
             hoverColour=(255, 191, 0),
             pressedColour=(255, 234, 0),
             radius=20,  # Radius of border corners (leave empty for not curved)
             onClick=lambda: pause_game()
-            )
+)
 
 clear_button = Button(
             screen,
@@ -111,7 +111,7 @@ clear_button = Button(
             pressedColour=(255, 234, 0),
             radius=20,  # Radius of border corners (leave empty for not curved)
             onClick=lambda: clear_grid()
-            )
+)
 
 # Run game
 
