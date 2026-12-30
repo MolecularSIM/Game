@@ -27,6 +27,7 @@ clock = pygame.time.Clock()
 GAME_START = pygame.event.custom_type()
 GAME_PAUSE = pygame.event.custom_type()
 UPDATE_GRID = pygame.event.custom_type()
+CLEAR_GRID = pygame.event.custom_type()
 
 def start_game():
      pygame.event.post(pygame.event.Event(GAME_START))
@@ -34,70 +35,83 @@ def pause_game():
      pygame.event.post(pygame.event.Event(GAME_PAUSE))
 def quit_game():
      pygame.event.post(pygame.event.Event(pygame.QUIT))
+def clear_grid():
+     pygame.event.post(pygame.event.Event(CLEAR_GRID))
 
-# Start button from pygame widgets
+
+# Buttons
 
 start_button = Button(
-# Mandatory Parameters
-screen,  # Surface to place button on
+screen,
 (actual_size[0]/2)-150,  # X-coordinate of top left corner
 actual_size[1],  # Y-coordinate of top left corner
 300,  # Width
 150,  # Height
 
 # Optional Parameters
-text='Start game',  # Text to display
-fontSize=50,  # Size of font
+text='Start game', 
+fontSize=50,
 margin=20,  # Minimum distance between text/image and edge of button
-inactiveColour=(255, 234, 0),  # Colour of button when not being interacted with
-hoverColour=(255, 191, 0),  # Colour of button when being hovered over
-pressedColour=(255, 234, 0),  # Colour of button when being clicked
+inactiveColour=(255, 234, 0),
+hoverColour=(255, 191, 0),
+pressedColour=(255, 234, 0),
 radius=20,  # Radius of border corners (leave empty for not curved)
-onClick=lambda: start_game()  # Function to call when clicked on
+onClick=lambda: start_game()
 )
 
-# Exit Button
-
 exit_button = Button(
-# Mandatory Parameters
-screen,  # Surface to place button on
+screen,
 screen_size[0]-50,  # X-coordinate of top left corner
 screen_size[1]-50,  # Y-coordinate of top left corner
 40,  # Width
 40,  # Height
 
 # Optional Parameters
-text='X',  # Text to display
-fontSize=15,  # Size of font
+text='X', 
+fontSize=15,
 margin=5,  # Minimum distance between text/image and edge of button
-inactiveColour=(255, 0, 0),  # Colour of button when not being interacted with
-hoverColour=(255, 100, 0),  # Colour of button when being hovered over
-pressedColour=(255, 0, 0),  # Colour of button when being clicked
+inactiveColour=(255, 0, 0), 
+hoverColour=(255, 100, 0),
+pressedColour=(255, 0, 0),
 radius=0,  # Radius of border corners (leave empty for not curved)
-onClick=lambda: quit_game()  # Function to call when clicked on
+onClick=lambda: quit_game()
 )
 
-# Pause Button
-
 pause_button = Button(
-            # Mandatory Parameters
-            screen,  # Surface to place button on
+            screen,
             (actual_size[0]/2)+150,  # X-coordinate of top left corner
             actual_size[1],  # Y-coordinate of top left corner
             100,  # Width
             50,  # Height
 
             # Optional Parameters
-            text='Pause',  # Text to display
-            fontSize=10,  # Size of font
+            text='Pause',
+            fontSize=10,
             margin=5,  # Minimum distance between text/image and edge of button
-            inactiveColour=(255, 234, 0),  # Colour of button when not being interacted with
-            hoverColour=(255, 191, 0),  # Colour of button when being hovered over
-            pressedColour=(255, 234, 0),  # Colour of button when being clicked
+            inactiveColour=(255, 234, 0),
+            hoverColour=(255, 191, 0),
+            pressedColour=(255, 234, 0),
             radius=20,  # Radius of border corners (leave empty for not curved)
-            onClick=lambda: pause_game()  # Function to call when clicked on
+            onClick=lambda: pause_game()
             )
 
+clear_button = Button(
+            screen,
+            0,  # X-coordinate of top left corner
+            actual_size[1],  # Y-coordinate of top left corner
+            150,  # Width
+            100,  # Height
+
+            # Optional Parameters
+            text='Clear Grid',
+            fontSize=20,
+            margin=5,  # Minimum distance between text/image and edge of button
+            inactiveColour=(255, 234, 0),
+            hoverColour=(255, 191, 0),
+            pressedColour=(255, 234, 0),
+            radius=20,  # Radius of border corners (leave empty for not curved)
+            onClick=lambda: clear_grid()
+            )
 
 # Run game
 
@@ -125,7 +139,10 @@ while running:
                 pygame.time.set_timer(UPDATE_GRID, 0)
         if event.type == UPDATE_GRID:
             is_update_frame = True
-
+        if event.type == CLEAR_GRID:
+            if game_started == False:
+                grid = gr.draw_grid(actual_size, grid_size)
+                cits = []
     if game_started == True:
 
         # is_update_frame ensures that the grid is only updated once every second, but keeps the tick rate fast for button clicks etc
@@ -174,8 +191,3 @@ while running:
     pygame_widgets.update(pygame.event.get())  # Call once every loop to allow widgets to render and listen
     pygame.display.update()
     pygame.display.flip()
-
-
-
-
-
